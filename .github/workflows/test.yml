@@ -13,18 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5.0.0
+      - uses: actions/checkout@v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: npm install
       - run: npm run all
       - name: Verify dist does not need to be rebuilt
         run: git add dist && git diff-index --quiet --cached HEAD --
-      - name: Semantic-release
-        if: github.ref == 'refs/heads/master'
-        run: npm run semantic-release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
